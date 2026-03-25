@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE EC 2027 Tracker</title>
+    <link rel="icon" type="image/png" href="https://www.flaticon.com/free-animated-icon/sagittarius_9084352?term=bow&page=1&position=14&origin=search&related_id=9084352">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0a0a0f; color: #fff; overflow-x: hidden; }
+
+        /* HEADER & TIMER */
+        header { text-align: center; padding: 60px 20px 40px; }
+        header h1 { font-size: 2.5rem; color: #fff; font-weight: 800; }
+        
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(20, 20, 30, 0.8);
+            min-width: 140px;
+            padding: 25px 10px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .time-box.days { box-shadow: 0 0 25px rgba(138, 43, 226, 0.3); }
+        .time-box.hours { box-shadow: 0 0 25px rgba(0, 191, 255, 0.3); }
+        .time-box.minutes { box-shadow: 0 0 25px rgba(0, 255, 127, 0.3); }
+        .time-box.seconds { box-shadow: 0 0 25px rgba(255, 20, 147, 0.3); }
+
+        .time-box span { font-size: 3.5rem; font-weight: 800; display: block; line-height: 1; }
+        #days { color: #b066ff; }
+        #hours { color: #4da6ff; }
+        #minutes { color: #00ff99; }
+        #seconds { color: #ff66cc; }
+
+        .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; opacity: 0.6; }
+        .target-date { margin-top: 25px; color: #ff9933; font-size: 0.9rem; }
+
+        /* SECTIONS */
+        section { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        h2 { margin-bottom: 25px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+
+        /* SUBJECT GRID */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .folder-card {
+            background: #12121a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .folder-card:hover { transform: translateY(-5px); background: #1c1c27; }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+
+        .subject-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px; /* Increased gap for glow space */
+    }
+
+    .folder-card {
+        background: #12121a;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.4s ease; /* Smoother transition */
+        position: relative;
+    }
+
+    .folder-card:hover {
+        transform: translateY(-8px);
+        background: #1c1c27;
+    }
+
+    /* GLOW EFFECTS */
+    /* Math - Green */
+    .glow-math { box-shadow: 0 0 15px rgba(0, 255, 153, 0.1); border-color: rgba(0, 255, 153, 0.2); }
+    .glow-math:hover { box-shadow: 0 0 30px rgba(0, 255, 153, 0.3); border-color: rgba(0, 255, 153, 0.6); }
+
+    /* Network - Red */
+    .glow-network { box-shadow: 0 0 15px rgba(255, 77, 77, 0.1); border-color: rgba(255, 77, 77, 0.2); }
+    .glow-network:hover { box-shadow: 0 0 30px rgba(255, 77, 77, 0.3); border-color: rgba(255, 77, 77, 0.6); }
+
+    /* Signal - Blue */
+    .glow-signal { box-shadow: 0 0 15px rgba(77, 166, 255, 0.1); border-color: rgba(77, 166, 255, 0.2); }
+    .glow-signal:hover { box-shadow: 0 0 30px rgba(77, 166, 255, 0.3); border-color: rgba(77, 166, 255, 0.6); }
+
+    /* Digital - Pink */
+    .glow-digital { box-shadow: 0 0 15px rgba(255, 102, 204, 0.1); border-color: rgba(255, 102, 204, 0.2); }
+    .glow-digital:hover { box-shadow: 0 0 30px rgba(255, 102, 204, 0.3); border-color: rgba(255, 102, 204, 0.6); }
+
+    /* Control - Yellow */
+    .glow-control { box-shadow: 0 0 15px rgba(255, 255, 102, 0.1); border-color: rgba(255, 255, 102, 0.2); }
+    .glow-control:hover { box-shadow: 0 0 30px rgba(255, 255, 102, 0.3); border-color: rgba(255, 255, 102, 0.6); }
+
+    /* Comm - Orange */
+    .glow-comm { box-shadow: 0 0 15px rgba(255, 153, 51, 0.1); border-color: rgba(255, 153, 51, 0.2); }
+    .glow-comm:hover { box-shadow: 0 0 30px rgba(255, 153, 51, 0.3); border-color: rgba(255, 153, 51, 0.6); }
+
+    /* EDC - Purple */
+    .glow-edc { box-shadow: 0 0 15px rgba(153, 51, 255, 0.1); border-color: rgba(153, 51, 255, 0.2); }
+    .glow-edc:hover { box-shadow: 0 0 30px rgba(153, 51, 255, 0.3); border-color: rgba(153, 51, 255, 0.6); }
+
+    /* Analog - Coral/Deep Orange */
+    .glow-analog { box-shadow: 0 0 15px rgba(255, 127, 80, 0.1); border-color: rgba(255, 127, 80, 0.2); }
+    .glow-analog:hover { box-shadow: 0 0 30px rgba(255, 127, 80, 0.3); border-color: rgba(255, 127, 80, 0.6); }
+
+    /* EMFT - Lavender/Blue */
+    .glow-emft { box-shadow: 0 0 15px rgba(111, 111, 255, 0.1); border-color: rgba(111, 111, 255, 0.2); }
+    .glow-emft:hover { box-shadow: 0 0 30px rgba(111, 111, 255, 0.3); border-color: rgba(111, 111, 255, 0.6); }
+
+    /* Aptitude - Cyan */
+    .glow-apti { box-shadow: 0 0 15px rgba(0, 247, 255, 0.1); border-color: rgba(0, 247, 255, 0.2); }
+    .glow-apti:hover { box-shadow: 0 0 30px rgba(0, 247, 255, 0.3); border-color: rgba(0, 247, 255, 0.6); }
+
+    .icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+    }
+
+        /* Icon Colors */
+        .math { background: rgba(0, 255, 153, 0.1); color: #00ff99; }
+        .network { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; }
+        .signal { background: rgba(77, 166, 255, 0.1); color: #4da6ff; }
+        .digital { background: rgba(255, 102, 204, 0.1); color: #ff66cc; }
+        .control { background: rgba(255, 255, 102, 0.1); color: #ffff66; }
+        .comm { background: rgba(255, 153, 51, 0.1); color: #ff9933; }
+        .edc { background: rgba(153, 51, 255, 0.1); color: #9933ff; }
+        .analog { background: rgba(255, 127, 80, 0.1); color: #ff7f50; }
+        .emft { background: rgba(111, 111, 255, 0.1); color: #8a8aff; }
+        .apti { background: rgba(0, 247, 255, 0.1); color: #00f7ff; }
+
+        .folder-card h3 { font-size: 0.95rem; margin-bottom: 5px; color: #fff; }
+        .folder-card p { font-size: 0.75rem; color: #80808a; }
+
+        /* RESOURCES */
+        .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .res-folder { background: #1c1c24; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #333; cursor: pointer; transition: 0.3s; }
+        .res-folder:hover { border-color: #00f7ff; background: #252530; }
+
+        
+        /* RESOURCE GLOW CLASSES (Matching Subject Theme) */
+    .res-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+
+    .res-folder {
+        background: #1c1c24;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* Applying specific glows to resource folders */
+    .res-math { border-color: rgba(0, 255, 153, 0.2); color: #00ff99; }
+    .res-math:hover { box-shadow: 0 0 20px rgba(0, 255, 153, 0.3); }
+
+    .res-network { border-color: rgba(255, 77, 77, 0.2); color: #ff4d4d; }
+    .res-network:hover { box-shadow: 0 0 20px rgba(255, 77, 77, 0.3); }
+
+    .res-signal { border-color: rgba(77, 166, 255, 0.2); color: #4da6ff; }
+    .res-signal:hover { box-shadow: 0 0 20px rgba(77, 166, 255, 0.3); }
+
+    .res-digital { border-color: rgba(255, 102, 204, 0.2); color: #ff66cc; }
+    .res-digital:hover { box-shadow: 0 0 20px rgba(255, 102, 204, 0.3); }
+
+    .res-control { border-color: rgba(255, 255, 102, 0.2); color: #ffff66; }
+    .res-control:hover { box-shadow: 0 0 20px rgba(255, 255, 102, 0.3); }
+
+    .res-comm { border-color: rgba(255, 153, 51, 0.2); color: #ff9933; }
+    .res-comm:hover { box-shadow: 0 0 20px rgba(255, 153, 51, 0.3); }
+
+    .res-edc { border-color: rgba(153, 51, 255, 0.2); color: #9933ff; }
+    .res-edc:hover { box-shadow: 0 0 20px rgba(153, 51, 255, 0.3); }
+
+    .res-analog { border-color: rgba(255, 127, 80, 0.2); color: #ff7f50; }
+    .res-analog:hover { box-shadow: 0 0 20px rgba(255, 127, 80, 0.3); }
+
+    .res-emft { border-color: rgba(111, 111, 255, 0.2); color: #8a8aff; }
+    .res-emft:hover { box-shadow: 0 0 20px rgba(111, 111, 255, 0.3); }
+
+    .res-apti { border-color: rgba(0, 247, 255, 0.2); color: #00f7ff; }
+    .res-apti:hover { box-shadow: 0 0 20px rgba(0, 247, 255, 0.3); }
+        
+        
+        
+        /* MODAL */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: #1a1a24; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid #333; max-width: 400px; width: 90%; }
+        input { padding: 12px; margin-top: 20px; width: 100%; background: #0a0a0f; border: 1px solid #444; color: #fff; border-radius: 8px; outline: none; }
+        button { margin-top: 20px; padding: 12px 30px; background: #00f7ff; border: none; cursor: pointer; border-radius: 8px; font-weight: 700; width: 100%; }
+
+        footer { text-align: center; padding: 60px 20px; color: #00f7ff; letter-spacing: 2px; font-size: 0.8rem; opacity: 0.8; }
+    
+    
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://img.icons8.com/fluency/96/graduation-cap.png" alt="Icon" style="width: 60px; margin-bottom: 10px;">
+    <h1>GATE EC 2027 Preparation Tracker</h1>
+    <p>Your complete roadmap to crack GATE EC</p>
+
+    <div class="timer-container">
+        <div class="time-box days"><span id="days">00</span><div class="label">Days</div></div>
+        <div class="time-box hours"><span id="hours">00</span><div class="label">Hours</div></div>
+        <div class="time-box minutes"><span id="minutes">00</span><div class="label">Minutes</div></div>
+        <div class="time-box seconds"><span id="seconds">00</span><div class="label">Seconds</div></div>
+    </div>
+    <div class="target-date">📅 Target: 6 February 2027</div>
+</header>
+
+<section>
+    <h2><span style="background:#ff9933; padding:4px 8px; border-radius:5px;">📁</span> Subject Folders</h2>
+    <div class="subject-grid">
+    <!-- Engineering Mathematics -->
+    <div class="folder-card glow-math" onclick="window.location.href='./mathe.html'">
+        <div class="icon-box math">
+            <img src="engineeringmathematics.gif" alt="Math" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Engineering Mathematics</h3>
+        <p>6 Topics</p>
+    </div>
+
+    <!-- Network Theory -->
+    <div class="folder-card glow-network" onclick="window.location.href='./network.html'">
+        <div class="icon-box network">
+            <img src="network.gif" alt="Network" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Network Theory</h3>
+        <p>6 Topics</p>
+    </div>
+
+    <!-- Signal and System -->
+    <div class="folder-card glow-signal" onclick="window.location.href='./signal.html'">
+        <div class="icon-box signal">
+            <img src="signal_system.gif" alt="Signals" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Signal and System</h3>
+        <p>7 Topics</p>
+    </div>
+
+    <!-- Digital Electronics -->
+    <div class="folder-card glow-digital" onclick="window.location.href='./digital.html'">
+        <div class="icon-box digital">
+            <img src="digital_electronics.gif" alt="Digital" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Digital Electronics</h3>
+        <p>7 Topics</p>
+    </div>
+
+    <!-- Control System -->
+    <div class="folder-card glow-control" onclick="window.location.href='./control.html'">
+        <div class="icon-box control">
+            <img src="control_system.gif" alt="Control" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Control System</h3>
+        <p>8 Topics</p>
+    </div>
+
+    <!-- Communication System -->
+    <div class="folder-card glow-comm" onclick="window.location.href='./communication.html'">
+        <div class="icon-box comm">
+            <img src="communicatiom_system.gif" alt="Communication" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Communication System</h3>
+        <p>6 Topics</p>
+    </div>
+
+    <!-- Electronic Devices -->
+    <div class="folder-card glow-edc" onclick="window.location.href='./edc.html'">
+        <div class="icon-box edc">
+            <img src="electronics_device.gif" alt="EDC" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Electronic Devices</h3>
+        <p>7 Topics</p>
+    </div>
+
+    <!-- Analog Electronics -->
+    <div class="folder-card glow-analog" onclick="window.location.href='./analogelectronics.html'">
+        <div class="icon-box analog">
+            <img src="analog_electronics.gif" alt="Analog" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Analog Electronics</h3>
+        <p>7 Topics</p>
+    </div>
+
+    <!-- Electromagnetic Theory -->
+    <div class="folder-card glow-emft" onclick="window.location.href='./emft.html'">
+        <div class="icon-box emft">
+            <img src="output-onlinegiftools.gif" alt="EMFT" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Electromagnetic Theory</h3>
+        <p>8 Topics</p>
+    </div>
+
+    <!-- Aptitude -->
+    <div class="folder-card glow-apti" onclick="window.location.href='https://curiousbytes.in/gate-aptitude'">
+        <div class="icon-box apti">
+            <img src="aptitude.gif" alt="Aptitude" style="width: 40px; height: 40px;">
+        </div>
+        <h3>Aptitude</h3>
+        <p>5 Topics</p>
+    </div>
+</div>
+
+</section>
+
+<section>
+    <h2><span style="background:#00f7ff; color:#000; padding:4px 8px; border-radius:5px; margin-right:10px;">🔐</span> Resources</h2>
+    <div class="res-grid">
+        <div class="res-folder res-math" onclick="openModal('https://l1nq.com/s/ACxpg')">Resource 1: Math</div> 
+        <div class="res-folder res-network" onclick="openModal('https://sl1nk.com/s/ZAtpD')">Resource 2: Network</div> 
+        <div class="res-folder res-signal" onclick="openModal('https://sl1nk.com/s/PM3PU')">Resource 3: Signal</div> 
+        <div class="res-folder res-digital" onclick="openModal('https://sl1nk.com/s/8n5CU')">Resource 4: Digital</div> 
+        <div class="res-folder res-control" onclick="openModal('https://l1nq.com/s/y3di0')">Resource 5: Control</div> 
+        
+        <div class="res-folder res-comm" onclick="openModal('https://shorturl.at/zE9hS')">Resource 6: Comm</div>
+        
+        <div class="res-folder res-edc" onclick="openModal('https://shorturl.at/LWlYU')">Resource 7: EDC</div> 
+        <div class="res-folder res-analog" onclick="openModal('https://shorturl.at/dF0Ez')">Resource 8: Analog CC</div> 
+        
+        <div class="res-folder res-emft" onclick="openModal('https://shorturl.at/3oc6F')">Resource 9: EMFT</div> 
+        
+        <div class="res-folder res-apti" onclick="openModal('https://curiousbytes.in/gate-aptitude')">Resource 10: Aptitude</div> 
+    
+    </div>
+</section>
+
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>Unlock Resource</h3>
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="checkPassword()">Unlock Now</button>
+        <p onclick="closeModal()" style="margin-top:15px; cursor:pointer; font-size:0.8rem; color:#666;">Close</p>
+    </div>
+</div>
+<div style="text-align: center; margin-top: -20px; margin-bottom: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 2px;">
+    MADE BY SAYANDIP DEY
+</div>
+<script>
+    /* TIMER LOGIC */
+    const examDate = new Date("Feb 6, 2027 00:00:00").getTime();
+    function updateTimer() {
+        const now = new Date().getTime();
+        const diff = examDate - now;
+        if (diff > 0) {
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    /* MODAL & REDIRECT LOGIC */
+    let redirectLink = ""; // Variable to store the specific link clicked
+
+    function openModal(link) {
+        redirectLink = link; // Store the URL passed from the button
+        document.getElementById("modal").style.display = "flex";
+        document.getElementById("password").focus(); // Automatically focus on input
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+        document.getElementById("password").value = ""; // Clear input on close
+    }
+
+    function checkPassword() {
+        const pass = document.getElementById("password").value;
+        const valid = ["25032026","05092023", "31052004", "08122004"];
+
+        if (valid.includes(pass)) {
+            window.location.href = redirectLink; // Redirect to the stored link
+        } else {
+            alert("Wrong Password!");
+            document.getElementById("password").value = ""; // Clear for retry
+        }
+    }
+
+    // Optional: Allow "Enter" key to submit password
+    document.getElementById("password").addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            checkPassword();
+        }
+    });
+</script>
+</body>
+</html>

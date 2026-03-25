@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GATE ECE Network Analysis Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #ffebee;
+  --bg2: #ffcdd2;
+  --card: #ffffff;
+  --border: #ef5350;
+  --accent: #f44336;
+  --accent-strong: #b71c1c;
+  --accent-dark: #7f0000;
+  --thead: #ffebee;
+  --text: #3e2723;
+  --shadow: rgba(244,67,54,0.15);
+  --success: #f44336;
+  --warning: #ff9800;
+  --info: #2196f3;
+}
+body.dark {
+  --bg1: #3e2723;
+  --bg2: #4e342e;
+  --card: #1e1e1e;
+  --border: #bf360c;
+  --accent: #e57373;
+  --accent-strong: #ef5350;
+  --accent-dark: #f44336;
+  --thead: #3e2723;
+  --text: #ffebee;
+  --shadow: rgba(0,0,0,0.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));min-height:100vh;display:flex;justify-content:center;padding:24px;color:var(--text);line-height:1.6;}
+.app{width:min(1000px,100%);background:var(--card);border-radius:24px;padding:32px;box-shadow:0 20px 40px var(--shadow),0 8px 16px rgba(0,0,0,0.1);border:1px solid var(--border);position:relative;backdrop-filter:blur(10px);transition:transform 0.2s ease,box-shadow 0.2s ease;}
+.app:hover{transform:translateY(-2px);box-shadow:0 25px 50px var(--shadow),0 12px 24px rgba(0,0,0,0.15);}
+h1{font-family:'Poppins',sans-serif;font-weight:800;color:var(--accent-strong);font-size:2.5rem;margin-bottom:8px;text-align:center;background:linear-gradient(135deg,var(--accent-strong),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em;}
+.theme-toggle{display:flex;justify-content:center;margin-bottom:20px;}
+.theme-toggle button{background:linear-gradient(135deg,var(--accent),var(--accent-strong));border:0;border-radius:14px;color:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;padding:10px 18px;box-shadow:0 6px 12px rgba(0,0,0,0.18);transition:transform 0.2s ease,box-shadow 0.2s ease,opacity 0.2s ease;}
+.theme-toggle button:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(0,0,0,0.24);opacity:0.96;}
+.theme-toggle button:active{transform:translateY(0);box-shadow:0 5px 10px rgba(0,0,0,0.20);}
+.subject-section{margin-bottom:40px;}
+.subject-title{font-size:1.8rem;color:var(--accent-dark);margin-bottom:24px;font-weight:700;text-align:center;font-family:'Poppins',sans-serif;letter-spacing:-0.01em;}
+.table-container{margin-bottom:32px;}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:2px solid var(--border);box-shadow:0 8px 24px var(--shadow);}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--border);word-break:break-word;transition:background-color 0.2s ease;}
+th{background:linear-gradient(135deg,var(--thead),var(--accent));color:var(--text);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:0.5px;}
+tr:hover td{background-color:rgba(76,175,80,0.05);}
+.syllabus-section{margin-top:32px;}
+.syllabus-title{font-size:1.4rem;color:var(--accent-strong);margin-bottom:20px;font-weight:600;text-align:center;font-family:'Poppins',sans-serif;}
+.chapter{font-size:1.2rem;color:var(--accent-dark);margin-bottom:16px;font-weight:700;padding:12px 20px;background:linear-gradient(135deg,rgba(76,175,80,0.1),rgba(76,175,80,0.05));border-radius:12px;border-left:4px solid var(--accent);font-family:'Poppins',sans-serif;}
+.topic-row{display:flex;align-items:center;margin-bottom:12px;flex-wrap:wrap;padding:16px 20px;background:var(--card);border-radius:12px;border:1px solid var(--border);box-shadow:0 2px 8px var(--shadow);transition:transform 0.2s ease,box-shadow 0.2s ease;}
+.topic-row:hover{transform:translateY(-1px);box-shadow:0 4px 16px var(--shadow);}
+.topic-name{flex:1;min-width:220px;font-weight:600;color:var(--text);font-size:1rem;}
+.checkboxes{display:flex;gap:16px;flex-wrap:wrap;}
+.checkbox-group{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;border-radius:8px;transition:background-color 0.2s ease;}
+.checkbox-group:hover{background-color:rgba(76,175,80,0.1);}
+-checkbox-group input[type="checkbox"]{width:20px;height:20px;min-width:20px;min-height:20px;accent-color:var(--accent);cursor:pointer;border-radius:4px;}
+.checkbox-group label{font-size:0.75rem;color:var(--accent-dark);text-align:center;font-weight:500;cursor:pointer;}
+.input[type="checkbox"]:hover{transform:scale(1.05);}
+.progress-bars{display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap;justify-content:center;}
+.progress-bar{flex:1;min-width:220px;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 12px var(--shadow);border:1px solid var(--border);transition:transform 0.2s ease,box-shadow 0.2s ease;}
+.progress-bar:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--shadow);}
+.progress-label{font-size:0.95rem;font-weight:600;color:var(--accent-dark);margin-bottom:12px;text-align:center;font-family:'Poppins',sans-serif;}
+.progress-container{width:100%;height:16px;background:linear-gradient(90deg,rgba(76,175,80,0.1),rgba(76,175,80,0.05));border-radius:8px;overflow:hidden;border:2px solid var(--border);position:relative;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-strong));width:0%;transition:width 0.4s cubic-bezier(0.4,0,0.2,1);border-radius:6px;position:relative;}
+.progress-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.progress-text{font-size:1rem;font-weight:700;color:var(--accent-strong);margin-top:8px;text-align:center;font-family:'Poppins',sans-serif;}
+input[type="checkbox"]{margin:0;transform:scale(1);transition:transform 0.2s ease;width:20px;height:20px;min-width:20px;min-height:20px;}
+input[type="checkbox"]:checked{transform:scale(1.12);}
+input[type="checkbox"]:hover{transform:scale(1.08);}
+@media (max-width:1024px){.checkbox-group{padding:10px 14px;}input[type="checkbox"]{width:24px;height:24px;min-width:24px;min-height:24px;}.checkbox-group label{font-size:0.82rem;}}
+@media (max-width:768px){.app{padding:18px;margin:8px;}h1{font-size:2rem;}.progress-bars{gap:16px;}.progress-bar{min-width:100%;}.topic-row{padding:12px 16px;}.topic-name{min-width:180px;font-size:0.95rem;}.checkboxes{gap:12px;}}
+@media (max-width:480px){.app{padding:14px;}h1{font-size:1.8rem;}.subject-title{font-size:1.5rem;}.progress-bar{padding:16px;}.topic-row{flex-direction:column;align-items:flex-start;gap:12px;}.topic-name{min-width:auto;width:100%;}.checkboxes{width:100%;justify-content:space-around;}.input[type="checkbox"]{width:28px;height:28px;min-width:28px;min-height:28px;}.checkbox-group{padding:12px 16px;}.checkbox-group label{font-size:0.85rem;}}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>GATE ECE Syllabus Tracker - Network Analysis</h1>
+<div class="theme-toggle"><button id="toggle-theme">Night Mode</button></div>
+
+<div class="progress-bars">
+  <div class="progress-bar">
+    <div class="progress-label">Subject Learning</div>
+    <div class="progress-container"><div class="progress-fill" id="learning-progress"></div></div>
+    <div class="progress-text" id="learning-text">0%</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-label">PYQ Done</div>
+    <div class="progress-container"><div class="progress-fill" id="pyq-progress"></div></div>
+    <div class="progress-text" id="pyq-text">0%</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-label">MOCK TEST DONE</div>
+    <div class="progress-container"><div class="progress-fill" id="mock-progress"></div></div>
+    <div class="progress-text" id="mock-text">0%</div>
+  </div>
+</div>
+
+<div class="subject-section">
+<h2 class="subject-title">NETWORK ANALYSIS</h2>
+<div class="table-container">
+<table>
+<thead><tr><th>Rank</th><th>Chapter Name</th><th>Average Marks</th><th>Percentage Weightage</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Network Basics</td><td>2.2</td><td>26.83%</td></tr>
+<tr><td>1</td><td>Transient Analysis</td><td>2.2</td><td>26.83%</td></tr>
+<tr><td>1</td><td>Two Port Networks</td><td>2.2</td><td>26.83%</td></tr>
+<tr><td>4</td><td>Steady State AC Analysis</td><td>1.6</td><td>19.51%</td></tr>
+<tr><td>5</td><td>Network Theorems</td><td>0</td><td>0%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="syllabus-section">
+<h3 class="syllabus-title">📘 GATE ECE 2026 – Network Theory</h3>
+<!-- <div class="chapter">🔹 Network Theory Topics</div> -->
+<div class="topic-list" id="topic-list"></div>
+</div>
+</div>
+</div>
+<script>
+const networkSections = [
+  {key:'nb', name:'Network Basics', topics:[
+    'Basic Circuit Laws (KCL, KVL)',
+    'Node Analysis',
+    'Mesh Analysis'
+  ]},
+  {key:'ta', name:'Transient Analysis', topics:[
+    'Time Domain Analysis of Circuits',
+    'RL Circuits',
+    'RC Circuits',
+    'RLC Circuits',
+    'FIRST ORDER Circuits',
+    'SECOND ORDER Circuits',
+    'Solution using Laplace Transform'
+  ]},
+  {key:'tp', name:'Two Port Networks', topics:[
+    'Linear 2-Port Network Parameters',
+    'Z-parameters',
+    'Y-parameters',
+    'H-parameters',
+    'G-parameters',
+    'ABCD parameters',
+    'INVERSE ABCD parameters',
+    'Wye-Delta Transformation'
+  ]},
+  {key:'ss', name:'Steady State AC Analysis', topics:[
+    'Sinusoidal Steady State Analysis',
+    'Phasors',
+    'Complex Power'
+  ]},
+  {key:'nt', name:'Network Theorems', topics:[
+    'Superposition Theorem',
+    'Thevenin’s Theorem',
+    'Norton’s Theorem',
+    'Maximum Power Transfer Theorem',
+    'Reciprocity Theorem'
+  ]}
+];
+
+function createTopicRow(sectionKey, topicKey, topicText){
+  const baseId = `${sectionKey}-${topicKey}`;
+  return `
+  <div class="topic-row">
+    <div class="topic-name">${topicText}</div>
+    <div class="checkboxes">
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-learned"><label for="${baseId}-learned">Learned</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-questions"><label for="${baseId}-questions">Questions</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-ace"><label for="${baseId}-ace">ACE Test</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-pw"><label for="${baseId}-pw">PW TEST</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-rev2"><label for="${baseId}-rev2">Rev2</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-mock"><label for="${baseId}-mock">Mock1</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-rev-req1"><label for="${baseId}-rev-req1">Rev Req1</label></div>
+      <div class="checkbox-group"><input type="checkbox" id="${baseId}-rev-req2"><label for="${baseId}-rev-req2">Rev Req2</label></div>
+    </div>
+  </div>`;
+}
+
+function renderTopics(){
+  const list = document.getElementById('topic-list');
+  list.innerHTML = '';
+  networkSections.forEach(section => {
+    const sectionHeader = document.createElement('div');
+    sectionHeader.className = 'chapter';
+    sectionHeader.textContent = `🔹 ${section.name}`;
+    list.appendChild(sectionHeader);
+
+    section.topics.forEach((topic, idx) => {
+      const rowHtml = createTopicRow(section.key, idx+1, topic);
+      list.insertAdjacentHTML('beforeend', rowHtml);
+    });
+  });
+}
+
+function updateProgressBars(){
+  const learned=document.querySelectorAll('input[id$="-learned"]');
+  const pyq=document.querySelectorAll('input[id$="-questions"]');
+  const mock=document.querySelectorAll('input[id$="-ace"]');
+  const calc=(items)=>items.length?Math.round(Array.from(items).filter(i=>i.checked).length/items.length*100):0;
+  const l=calc(learned), p=calc(pyq), m=calc(mock);
+  document.getElementById('learning-progress').style.width=l+'%';
+  document.getElementById('learning-text').textContent=l+'%';
+  document.getElementById('pyq-progress').style.width=p+'%';
+  document.getElementById('pyq-text').textContent=p+'%';
+  document.getElementById('mock-progress').style.width=m+'%';
+  document.getElementById('mock-text').textContent=m+'%';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const body=document.body;
+  const btn=document.getElementById('toggle-theme');
+  if(localStorage.getItem('theme')==='dark'){ body.classList.add('dark'); btn.textContent='Day Mode'; }
+  btn.addEventListener('click',()=>{ const isDark=body.classList.toggle('dark'); btn.textContent=isDark?'Day Mode':'Night Mode'; localStorage.setItem('theme', isDark?'dark':'light'); });
+
+  renderTopics();
+
+  const checkboxes=document.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(cb=>{
+    if(localStorage.getItem(cb.id)==='true') cb.checked=true;
+    cb.addEventListener('change',()=>{ localStorage.setItem(cb.id, cb.checked); updateProgressBars(); });
+  });
+
+  updateProgressBars();
+});
+</script>
+</body>
+</html>
